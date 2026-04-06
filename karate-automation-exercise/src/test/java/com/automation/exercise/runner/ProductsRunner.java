@@ -6,7 +6,7 @@ public class ProductsRunner {
     
     @Karate.Test
     public Karate testProducts() {
-        return Karate.run("../products/products.feature").relativeTo(getClass());
+        return Karate.run("../products/list.products.feature").relativeTo(getClass());
     }
 }
 
