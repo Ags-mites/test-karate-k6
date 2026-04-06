@@ -1,6 +1,6 @@
 # User Story: GET Products List
 
-**Como** QA Automation Engineer
+**Como** Frontend Developer
 **Quiero** realizar una petición GET al endpoint de lista de productos
 **Para** asegurar que el sistema retorna el catálogo completo con el esquema de datos correcto.
 

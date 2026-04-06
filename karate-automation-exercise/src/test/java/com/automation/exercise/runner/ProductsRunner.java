@@ -2,10 +2,11 @@ package com.automation.exercise.runner;
 
 import com.intuit.karate.junit5.Karate;
 
-class ProductsRunner {
+public class ProductsRunner {
     
     @Karate.Test
-    Karate testProducts() {
-        return Karate.run("products").relativeTo(getClass());
+    public Karate testProducts() {
+        return Karate.run("../products/products.feature").relativeTo(getClass());
     }
 }
+

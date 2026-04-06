@@ -11,58 +11,29 @@ function fn() {
 
   var config = {
     env: env,
+    baseUrl: 'https://automationexercise.com',
     apiUrl: 'https://automationexercise.com/api',
-    baseUrl: 'https://automationexercise.com/api',
     contentType: 'application/x-www-form-urlencoded',
     timestamp: timestamp,
     uuid: uuid,
-    domain: 'qatest.example.com'
+    domain: 'qatest.example.com',
+    readTimeout: 5000,
+    connectTimeout: 5000
   };
 
-  // Read .env file variables
-  try {
-    var envContent = karate.read('classpath:.env');
-    var lines = envContent.split('\n');
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i].trim();
-      if (line && !line.startsWith('#')) {
-        var eqIndex = line.indexOf('=');
-        if (eqIndex > 0) {
-          var key = line.substring(0, eqIndex).trim();
-          var value = line.substring(eqIndex + 1).trim();
-          if (value) {
-            config[key] = value;
-          }
-        }
-      }
-    }
-    karate.log('Loaded .env file variables');
-  } catch (e) {
-    karate.log('.env file not found, using defaults');
-  }
-
-  // Load environment-specific overrides
-  var envConfig = {};
-  try {
-    envConfig = karate.read('classpath:karate-config-' + env + '.js');
-    karate.log('Loaded environment config for:', env);
-    for (var key in envConfig) {
-      config[key] = envConfig[key];
-    }
-  } catch (e) {
-    karate.log('No environment-specific config found for:', env);
-  }
-
   // System properties have highest priority
-  if (karate.properties['apiUrl']) config.apiUrl = karate.properties['apiUrl'];
   if (karate.properties['baseUrl']) config.baseUrl = karate.properties['baseUrl'];
-  if (karate.properties['contentType']) config.contentType = karate.properties['contentType'];
+  if (karate.properties['readTimeout']) config.readTimeout = karate.properties['readTimeout'];
+  if (karate.properties['connectTimeout']) config.connectTimeout = karate.properties['connectTimeout'];
 
-  karate.configure('readTimeout', 30000);
-  karate.configure('connectTimeout', 30000);
+  // Configure Karate with timeouts from config
+  karate.configure('readTimeout', config.readTimeout);
+  karate.configure('connectTimeout', config.connectTimeout);
 
-  karate.log('Configuration loaded for environment:', config.env);
-  karate.log('API Base URL:', config.baseUrl);
+  karate.log('Configuration loaded');
+  karate.log('  - Environment: ' + config.env);
+  karate.log('  - Base URL: ' + config.baseUrl);
+  karate.log('  - Read Timeout: ' + config.readTimeout + 'ms');
 
   return config;
 }
